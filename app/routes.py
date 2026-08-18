@@ -1,5 +1,6 @@
 import uuid
 from datetime import datetime
+from pathlib import Path
 from werkzeug.utils import secure_filename
 from app import db
 from flask import Blueprint, render_template, request, redirect, url_for, flash
@@ -25,10 +26,26 @@ def dashboard():
 @main.route("/tasks")
 @login_required
 def tasks():
-    from app.models import Task
-    available_tasks = Task.query.filter_by(active=True).all()
-    return render_template("tasks.html", tasks=available_tasks)
+    from app.models import Task, Submission
 
+    submitted_task_ids = {
+        submission.task_id
+        for submission in Submission.query.filter(
+            Submission.user_id == current_user.id,
+            Submission.status.in_(["pending", "approved"])
+        ).all()
+    }
+
+    available_tasks = Task.query.filter(
+        Task.active == True
+    ).all()
+
+    available_tasks = [
+        task for task in available_tasks
+        if task.id not in submitted_task_ids
+    ]
+
+    return render_template("tasks.html", tasks=available_tasks)
 
 @main.route("/withdraw", methods=["GET", "POST"])
 @login_required
