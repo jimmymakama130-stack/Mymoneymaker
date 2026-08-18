@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Withdraw - My Money Maker{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>💸 Withdraw</h2>
+    <p style="color:#718078;">
+        Request a withdrawal from your available balance.
+    </p>
+
+    <form method="POST">
+
+        <label>Wallet</label>
+        <select name="wallet" required>
+            <option value="task">Task Balance</option>
+            <option value="referral">Referral Balance</option>
+        </select>
+
+        <label>Amount</label>
+        <input
+            type="number"
+            name="amount"
+            min="1"
+            placeholder="Enter amount"
+            required
+        >
+
+        <label>Account Number</label>
+        <input
+            type="text"
+            name="account_number"
+            placeholder="Bank account number"
+            required
+        >
+
+        <label>Account Name</label>
+        <input
+            type="text"
+            name="account_name"
+            placeholder="Account name"
+            required
+        >
+
+        <label>Bank Name</label>
+        <input
+            type="text"
+            name="bank_name"
+            placeholder="Bank name"
+            required
+        >
+
+        <button type="submit">
+            Request Withdrawal
+        </button>
+
+    </form>
+
+    <div style="margin-top:18px;padding:14px;background:#f4f8f5;border-radius:10px;">
+        <b>Minimum withdrawal</b><br>
+        Task Balance: ₦500<br>
+        Referral Balance: ₦300
+    </div>
+</div>
+
+
+<div class="card">
+
+    <h2>📜 Withdrawal History</h2>
+
+    {% if withdrawals %}
+
+        {% for withdrawal in withdrawals %}
+
+        <div style="
+            padding:16px 0;
+            border-bottom:1px solid #edf1ee;
+        ">
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                gap:10px;
+            ">
+
+                <strong>
+                    ₦{{ "%.2f"|format(withdrawal.amount) }}
+                </strong>
+
+                {% if withdrawal.status == "approved" %}
+                    <span style="color:#087f3e;font-weight:bold;">
+                        Approved
+                    </span>
+                {% elif withdrawal.status == "rejected" %}
+                    <span style="color:#b00020;font-weight:bold;">
+                        Rejected
+                    </span>
+                {% else %}
+                    <span style="color:#b06b00;font-weight:bold;">
+                        Pending
+                    </span>
+                {% endif %}
+
+            </div>
+
+            <small style="color:#718078;">
+                {{ withdrawal.wallet|capitalize }} Balance
+            </small>
+
+            {% if withdrawal.reason %}
+                <p style="margin-bottom:0;">
+                    <b>Reason:</b> {{ withdrawal.reason }}
+                </p>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p style="color:#718078;">
+            No withdrawal history yet.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Members{% endblock %}
+
+{% block content %}
+
+<h2>Members</h2>
+<p style="color:#718078;">My Money Maker community</p>
+
+<div class="card">
+
+    {% for member in members %}
+
+    <div style="
+        padding:16px 0;
+        border-bottom:1px solid #eee;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    ">
+
+        <div>
+            <strong>{{ member.username }}</strong>
+            <br>
+            <small style="color:#718078;">
+                Member since {{ member.created_at.strftime('%d %b %Y') }}
+            </small>
+        </div>
+
+        {% if member.is_banned %}
+            <span style="color:#b00020;">Banned</span>
+        {% else %}
+            <span style="color:#087f3e;">Active</span>
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+    <p>No members yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

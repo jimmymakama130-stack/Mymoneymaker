@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Airtime - My Money Maker{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>📱 Buy Airtime</h2>
+
+    <p style="color:#718078;">
+        Minimum airtime purchase is ₦50.
+    </p>
+
+    <form method="POST">
+
+        <label>Network</label>
+        <select name="network" required>
+            <option value="">Select network</option>
+            <option value="MTN">MTN</option>
+            <option value="Airtel">Airtel</option>
+            <option value="Glo">Glo</option>
+            <option value="9mobile">9mobile</option>
+        </select>
+
+        <label>Phone Number</label>
+        <input
+            type="tel"
+            name="phone"
+            placeholder="08012345678"
+            required
+        >
+
+        <label>Amount</label>
+        <input
+            type="number"
+            name="amount"
+            min="50"
+            placeholder="Minimum ₦50"
+            required
+        >
+
+        <label>Pay From</label>
+        <select name="wallet" required>
+            <option value="task">Task Balance</option>
+            <option value="referral">Referral Balance</option>
+        </select>
+
+        <button type="submit">
+            Purchase Airtime
+        </button>
+
+    </form>
+</div>
+
+
+<div class="card">
+
+    <h2>📜 Airtime Purchase History</h2>
+
+    {% if airtimes %}
+
+        {% for airtime in airtimes %}
+
+        <div style="
+            padding:16px 0;
+            border-bottom:1px solid #edf1ee;
+        ">
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                gap:10px;
+            ">
+
+                <strong>
+                    ₦{{ "%.2f"|format(airtime.amount) }}
+                </strong>
+
+                {% if airtime.status == "approved" %}
+
+                    <span style="color:#087f3e;font-weight:bold;">
+                        Approved
+                    </span>
+
+                {% elif airtime.status == "rejected" %}
+
+                    <span style="color:#b00020;font-weight:bold;">
+                        Rejected
+                    </span>
+
+                {% else %}
+
+                    <span style="color:#b06b00;font-weight:bold;">
+                        Pending
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            <small style="color:#718078;">
+                {{ airtime.network }} • {{ airtime.phone }}
+            </small>
+
+            {% if airtime.reason %}
+                <p style="margin-bottom:0;">
+                    <b>Reason:</b> {{ airtime.reason }}
+                </p>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p style="color:#718078;">
+            No airtime purchase history yet.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Create Task - My Money Maker{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <h2>➕ Create Task</h2>
+
+    <p style="color:#718078;">
+        Create a task for members to complete.
+    </p>
+
+    <form method="POST">
+
+        <label>Task Title</label>
+        <input
+            type="text"
+            name="title"
+            placeholder="Enter task title"
+            required
+        >
+
+        <label>Task Description</label>
+        <textarea
+            name="description"
+            rows="6"
+            placeholder="Explain what the member should do..."
+            required
+        ></textarea>
+
+        <label>Task Link</label>
+        <input
+            type="url"
+            name="link"
+            placeholder="https://example.com/task"
+            required
+        >
+
+        <label>THR Price / Worker Reward (₦)</label>
+        <input
+            type="number"
+            name="reward"
+            min="1"
+            step="0.01"
+            placeholder="Example: 50"
+            required
+        >
+
+        <small style="display:block;margin:6px 0 15px;color:#718078;">
+            This is the amount the worker will receive in Task Balance when the submission is approved.
+        </small>
+
+        <label>Number of Workers</label>
+        <input
+            type="number"
+            name="workers"
+            min="1"
+            placeholder="Example: 10"
+            required
+        >
+
+        <button type="submit">
+            Create Task
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}My Money Maker{% endblock %}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8f5;
+            color: #173b28;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #075c2d, #0aa653);
+            color: white;
+            padding: 15px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            color: white;
+            text-decoration: none;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: .3px;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 11px;
+            font-weight: normal;
+            opacity: .85;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 9px 11px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,.13);
+        }
+
+        .logout {
+            background: white !important;
+            color: #087f3e !important;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.07);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #087f3e;
+            color: white;
+            border: 0;
+            padding: 13px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            margin: 7px 0 14px;
+            border: 1px solid #ccd8d0;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #087f3e;
+            color: white;
+            border: 0;
+            padding: 13px 20px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .flash {
+            padding: 12px;
+            border-radius: 9px;
+            margin-bottom: 15px;
+            background: #e8f7ed;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+                padding: 7px 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <a class="brand" href="{{ url_for('main.dashboard') if current_user.is_authenticated else url_for('main.home') }}">
+        My Money Maker
+        <span>Complete Tasks • Earn Money</span>
+    </a>
+
+    {% if current_user.is_authenticated %}
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('main.dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('auth.logout') }}" class="logout">
+                Logout
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <div class="nav-links">
+            <a href="{{ url_for('auth.login') }}">Login</a>
+            <a href="{{ url_for('auth.register') }}">Register</a>
+        </div>
+
+    {% endif %}
+
+</nav>
+
+<div class="container">
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</div>
+
+</body>
+</html>

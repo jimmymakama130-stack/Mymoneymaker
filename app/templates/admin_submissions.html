@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}Task Submissions - Admin{% endblock %}
+
+{% block content %}
+
+<style>
+.submission-card {
+    background: white;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.07);
+}
+
+.submission-image {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    max-height: 600px;
+    object-fit: contain;
+    margin: 12px 0;
+    border-radius: 12px;
+    border: 1px solid #e5e5e5;
+    background: #f7f7f7;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.approve,
+.reject {
+    border: 0;
+    border-radius: 9px;
+    padding: 10px 15px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.approve {
+    background: #087f3e;
+}
+
+.reject {
+    background: #b00020;
+}
+
+.reason {
+    padding: 9px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+</style>
+
+<h2>📝 Task Submissions</h2>
+
+{% for item in submissions %}
+
+<div class="submission-card">
+
+    <h3>Submission #{{ item.id }}</h3>
+
+    <p>
+        <b>Task ID:</b> {{ item.task_id }}<br>
+        <b>User ID:</b> {{ item.user_id }}<br>
+        <b>Submitted:</b> {{ item.created_at }}
+    </p>
+
+    <p>
+        <b>User Note:</b><br>
+        {{ item.note }}
+    </p>
+
+    {% if item.screenshot %}
+
+        <p><b>📸 User Screenshot:</b></p>
+
+        <a href="{{ url_for('static', filename='uploads/submissions/' ~ item.screenshot) }}"
+           target="_blank">
+
+            <img
+                class="submission-image"
+                src="{{ url_for('static', filename='uploads/submissions/' ~ item.screenshot) }}"
+                alt="User task screenshot"
+                loading="lazy"
+            >
+
+        </a>
+
+        <small>Tap the screenshot to open it full size.</small>
+
+    {% else %}
+
+        <p style="color:#b00020;">
+            ⚠️ No screenshot was submitted.
+        </p>
+
+    {% endif %}
+
+    <br>
+
+    {% if item.status == "pending" %}
+
+        <span class="status pending">Pending Review</span>
+
+        <div class="actions">
+
+            <a class="approve"
+               href="{{ url_for('admin.approve_submission', submission_id=item.id) }}">
+                ✅ Approve
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for('admin.reject_submission', submission_id=item.id) }}">
+
+                <input
+                    class="reason"
+                    type="text"
+                    name="reason"
+                    placeholder="Reason for rejection"
+                    required
+                >
+
+                <button class="reject" type="submit">
+                    ❌ Reject
+                </button>
+
+            </form>
+
+        </div>
+
+    {% elif item.status == "approved" %}
+
+        <span class="status approved">✅ Approved</span>
+
+    {% else %}
+
+        <span class="status rejected">❌ Rejected</span>
+
+        {% if item.admin_reason %}
+            <p>
+                <b>Reason:</b> {{ item.admin_reason }}
+            </p>
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+{% else %}
+
+<div class="card">
+    <h3>No submissions yet.</h3>
+</div>
+
+{% endfor %}
+
+{% endblock %}

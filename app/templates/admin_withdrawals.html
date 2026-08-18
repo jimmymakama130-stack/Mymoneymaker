@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Withdrawal Requests{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>💸 Withdrawal Requests</h2>
+
+    {% for item in withdrawals %}
+    <div class="admin-item" style="padding:15px 0;border-bottom:1px solid #eee;">
+
+        <b>₦{{ item.amount }}</b><br>
+        Wallet: {{ item.wallet }}<br>
+        Account Number: {{ item.account_number }}<br>
+        Account Name: {{ item.account_name }}<br>
+        Bank: {{ item.bank_name }}<br>
+
+        {% if item.status == "pending" %}
+
+            <p style="color:#b06b00;font-weight:bold;">Pending</p>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn"
+                   href="{{ url_for('admin.approve_withdrawal', withdrawal_id=item.id) }}">
+                    Approve
+                </a>
+
+                <form method="POST"
+                      action="{{ url_for('admin.reject_withdrawal', withdrawal_id=item.id) }}">
+                    <input type="text"
+                           name="reason"
+                           placeholder="Reason for rejection"
+                           required>
+                    <button type="submit">Reject</button>
+                </form>
+            </div>
+
+        {% elif item.status == "approved" %}
+
+            <span style="color:#087f3e;font-weight:bold;">Approved</span>
+
+        {% else %}
+
+            <span style="color:#b00020;font-weight:bold;">Rejected</span>
+
+            {% if item.reason %}
+                <p>Reason: {{ item.reason }}</p>
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+        <p>No withdrawal requests.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

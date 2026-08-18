@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Airtime Requests{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>📱 Airtime Requests</h2>
+
+    {% for item in airtimes %}
+    <div class="admin-item" style="padding:15px 0;border-bottom:1px solid #eee;">
+
+        <b>₦{{ item.amount }}</b><br>
+        Network: {{ item.network }}<br>
+        Phone: {{ item.phone }}<br>
+        Wallet: {{ item.wallet }}<br>
+
+        {% if item.status == "pending" %}
+            <p style="color:#b06b00;font-weight:bold;">Pending</p>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn"
+                   href="{{ url_for('admin.approve_airtime', airtime_id=item.id) }}">
+                    Approve
+                </a>
+
+                <form method="POST"
+                      action="{{ url_for('admin.reject_airtime', airtime_id=item.id) }}">
+                    <input type="text"
+                           name="reason"
+                           placeholder="Reason for rejection"
+                           required>
+                    <button type="submit">Reject</button>
+                </form>
+            </div>
+
+        {% elif item.status == "approved" %}
+            <span style="color:#087f3e;font-weight:bold;">Approved</span>
+
+        {% else %}
+            <span style="color:#b00020;font-weight:bold;">Rejected</span>
+            {% if item.reason %}
+                <p>Reason: {{ item.reason }}</p>
+            {% endif %}
+        {% endif %}
+
+    </div>
+
+    {% else %}
+        <p>No airtime requests.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

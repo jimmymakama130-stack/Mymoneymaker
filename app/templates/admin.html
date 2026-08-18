@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - My Money Maker{% endblock %}
+
+{% block content %}
+
+<style>
+.admin-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.admin-header {
+    background: linear-gradient(135deg, #087f3e, #04a653);
+    color: white;
+    border-radius: 22px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.10);
+}
+
+.admin-header h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+}
+
+.admin-header p {
+    margin: 0;
+    opacity: .9;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: white;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.07);
+}
+
+.stat-icon {
+    font-size: 25px;
+}
+
+.stat-number {
+    display: block;
+    font-size: 25px;
+    font-weight: 800;
+    margin-top: 8px;
+    color: #075c2d;
+}
+
+.stat-label {
+    color: #718078;
+    font-size: 13px;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.admin-action {
+    min-height: 120px;
+    border-radius: 20px;
+    padding: 20px;
+    text-decoration: none;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    box-shadow: 0 7px 20px rgba(0,0,0,.10);
+    transition: transform .15s;
+}
+
+.admin-action:hover {
+    transform: translateY(-2px);
+}
+
+.admin-action.green {
+    background: linear-gradient(135deg,#087f3e,#04a653);
+}
+
+.admin-action.dark {
+    background: linear-gradient(135deg,#075c2d,#087f3e);
+}
+
+.admin-action.orange {
+    background: linear-gradient(135deg,#b06b00,#d98a00);
+}
+
+.admin-action.blue {
+    background: linear-gradient(135deg,#1769aa,#2188d5);
+}
+
+.action-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.action-title {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.action-text {
+    font-size: 13px;
+    opacity: .9;
+    margin-top: 4px;
+}
+
+.section {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.07);
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-title h2 {
+    margin: 0;
+    color: #123d28;
+}
+
+.user-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf1ee;
+}
+
+.user-row:last-child {
+    border-bottom: 0;
+}
+
+.user-name {
+    font-weight: 800;
+    color: #123d28;
+}
+
+.user-email {
+    color: #718078;
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.active {
+    color: #087f3e;
+    font-weight: 700;
+}
+
+.banned {
+    color: #b00020;
+    font-weight: 700;
+}
+
+.small-btn {
+    border: 0;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: #444;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .admin-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .admin-action {
+        min-height: 125px;
+        padding: 16px;
+    }
+
+    .action-title {
+        font-size: 17px;
+    }
+
+    .action-icon {
+        font-size: 27px;
+    }
+}
+</style>
+
+<div class="admin-wrap">
+
+    <div class="admin-header">
+        <h1>🛡️ Admin Dashboard</h1>
+        <p>Manage My Money Maker securely from one place.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <span class="stat-icon">👥</span>
+            <span class="stat-number">{{ users|length }}</span>
+            <span class="stat-label">Users</span>
+        </div>
+
+        <div class="stat">
+            <span class="stat-icon">📋</span>
+            <span class="stat-number">{{ tasks|length }}</span>
+            <span class="stat-label">Tasks</span>
+        </div>
+
+        <div class="stat">
+            <span class="stat-icon">📝</span>
+            <span class="stat-number">{{ submissions|length }}</span>
+            <span class="stat-label">Submissions</span>
+        </div>
+
+        <div class="stat">
+            <span class="stat-icon">💸</span>
+            <span class="stat-number">{{ withdrawals|length }}</span>
+            <span class="stat-label">Withdrawals</span>
+        </div>
+
+    </div>
+
+    <div class="admin-grid">
+
+        <a class="admin-action green"
+           href="{{ url_for('admin.create_task') }}">
+            <span class="action-icon">➕</span>
+            <span class="action-title">Create Task</span>
+            <span class="action-text">Create a new earning task</span>
+        </a>
+
+        <a class="admin-action dark"
+           href="{{ url_for('admin.airtime_requests') }}">
+            <span class="action-icon">📱</span>
+            <span class="action-title">Airtime Requests</span>
+            <span class="action-text">Review and approve airtime</span>
+        </a>
+
+        <a class="admin-action orange"
+           href="{{ url_for('admin.withdrawal_requests') }}">
+            <span class="action-icon">💸</span>
+            <span class="action-title">Withdrawals</span>
+            <span class="action-text">Review member withdrawals</span>
+        </a>
+
+        <a class="admin-action blue"
+           href="{{ url_for('admin.task_submissions') }}">
+            <span class="action-icon">📝</span>
+            <span class="action-title">Task Submissions</span>
+            <span class="action-text">Approve or reject submissions</span>
+        </a>
+
+        <a class="admin-action dark"
+           href="{{ url_for('admin.users') }}">
+            <span class="action-icon">👥</span>
+            <span class="action-title">Users</span>
+            <span class="action-text">Manage registered members</span>
+        </a>
+
+    </div>
+
+    <div class="section">
+
+        <div class="section-title">
+            <h2>👥 Recent Users</h2>
+            <span>{{ users|length }} total</span>
+        </div>
+
+        {% for user in users[:8] %}
+
+        <div class="user-row">
+
+            <div>
+                <div class="user-name">{{ user.username }}</div>
+                <div class="user-email">{{ user.email }}</div>
+            </div>
+
+            {% if user.is_banned %}
+                <span class="banned">Banned</span>
+            {% else %}
+                <span class="active">● Active</span>
+            {% endif %}
+
+        </div>
+
+        {% else %}
+
+        <p>No users yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

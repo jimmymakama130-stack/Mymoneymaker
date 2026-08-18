@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Task{% endblock %}
+
+{% block content %}
+
+<style>
+.submit-card {
+    max-width: 650px;
+    margin: auto;
+}
+
+.task-heading {
+    color: #075c2d;
+}
+
+.upload-box {
+    margin: 15px 0;
+    padding: 16px;
+    background: #f5f8f6;
+    border: 1px dashed #0aa653;
+    border-radius: 12px;
+}
+
+.upload-box input {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 10px;
+}
+
+.small-note {
+    color: #68736d;
+    font-size: 13px;
+}
+</style>
+
+<div class="card submit-card">
+
+    <h2 class="task-heading">{{ task.title }}</h2>
+
+    <p>{{ task.description }}</p>
+
+    {% if task.link %}
+        <p>
+            <a class="btn"
+               href="{{ task.link }}"
+               target="_blank"
+               rel="noopener">
+                🔗 Open Task Link
+            </a>
+        </p>
+    {% endif %}
+
+    <p>
+        <b>Reward:</b>
+        ₦{{ "%.2f"|format(task.reward) }}
+    </p>
+
+    <hr>
+
+    <h3>Submit Your Task</h3>
+
+    <p>Tell us briefly what you completed.</p>
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
+        <label><b>Completion Note</b></label>
+
+        <textarea
+            name="note"
+            rows="6"
+            placeholder="Write your completion note here..."
+            required></textarea>
+
+
+        <div class="upload-box">
+
+            <label>
+                <b>📸 Screenshot</b>
+            </label>
+
+            <input
+                type="file"
+                name="screenshot"
+                accept="image/jpeg,image/png,image/webp"
+            >
+
+            <p class="small-note">
+                Optional. JPG, PNG, JPEG or WEBP.
+                Screenshots are kept for 10 days.
+            </p>
+
+        </div>
+
+
+        <button type="submit">
+            ✓ Submit Task
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

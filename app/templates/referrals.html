@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Referrals{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Refer & Earn</h2>
+
+    <h3>₦25 Per Qualified Referral</h3>
+
+    <p>
+        You earn ₦25 after a person you refer completes
+        their first approved task.
+    </p>
+
+    <label>Your Referral Link</label>
+    <input value="{{ referral_link }}" readonly>
+
+    <p>
+        <b>Referral Balance:</b>
+        ₦{{ "%.2f"|format(current_user.referral_balance) }}
+    </p>
+</div>
+{% endblock %}

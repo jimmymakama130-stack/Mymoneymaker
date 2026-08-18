@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}My Money Maker{% endblock %}
+
+{% block content %}
+
+<style>
+    .welcome {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .welcome-box {
+        width: 100%;
+        background: linear-gradient(135deg, #075c2d, #0aa653);
+        border-radius: 28px;
+        padding: 55px 25px;
+        text-align: center;
+        color: white;
+        box-shadow: 0 12px 35px rgba(0,0,0,.15);
+    }
+
+    .welcome-icon {
+        width: 75px;
+        height: 75px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.16);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+    }
+
+    .welcome-box h1 {
+        margin: 0;
+        font-size: 42px;
+        font-weight: 800;
+    }
+
+    .welcome-box h2 {
+        margin: 12px 0;
+        font-size: 22px;
+        font-weight: 500;
+    }
+
+    .welcome-box p {
+        max-width: 560px;
+        margin: 15px auto 30px;
+        line-height: 1.7;
+        color: #eafff1;
+        font-size: 16px;
+    }
+
+    .welcome-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .welcome-btn {
+        display: inline-block;
+        padding: 14px 30px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 16px;
+    }
+
+    .register-btn {
+        background: white;
+        color: #087f3e;
+    }
+
+    .login-btn {
+        border: 1px solid rgba(255,255,255,.7);
+        color: white;
+        background: rgba(255,255,255,.08);
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .feature {
+        background: white;
+        color: #173b28;
+        padding: 20px 12px;
+        border-radius: 15px;
+    }
+
+    .feature-icon {
+        font-size: 25px;
+        margin-bottom: 8px;
+    }
+
+    .feature strong {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .feature small {
+        color: #65756c;
+    }
+
+    @media (max-width: 650px) {
+        .welcome-box {
+            padding: 40px 18px;
+        }
+
+        .welcome-box h1 {
+            font-size: 34px;
+        }
+
+        .features {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="welcome">
+
+    <div class="welcome-box">
+
+        <div class="welcome-icon">💰</div>
+
+        <h1>My Money Maker</h1>
+
+        <h2>Complete Tasks. Earn Money.</h2>
+
+        <p>
+            Join My Money Maker and earn by completing simple tasks.
+            Complete available tasks, submit your work, and get rewarded
+            when your submission is approved.
+        </p>
+
+        <div class="welcome-buttons">
+            <a class="welcome-btn register-btn"
+               href="{{ url_for('auth.register') }}">
+                Create Account
+            </a>
+
+            <a class="welcome-btn login-btn"
+               href="{{ url_for('auth.login') }}">
+                Login
+            </a>
+        </div>
+
+        <div class="features">
+
+            <div class="feature">
+                <div class="feature-icon">📋</div>
+                <strong>Simple Tasks</strong>
+                <small>Complete available tasks</small>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">💵</div>
+                <strong>Earn Money</strong>
+                <small>Get paid after approval</small>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">👥</div>
+                <strong>Refer & Earn</strong>
+                <small>Earn ₦25 per qualified referral</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

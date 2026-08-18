@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - My Money Maker{% endblock %}
+
+{% block content %}
+
+<style>
+    .dashboard-header {
+        background: linear-gradient(135deg, #075c2d, #0aa653);
+        color: white;
+        padding: 28px 22px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-header h2 {
+        margin: 0 0 6px;
+        font-size: 25px;
+    }
+
+    .dashboard-header p {
+        margin: 0;
+        opacity: .9;
+    }
+
+    .balance-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .balance-card {
+        background: white;
+        padding: 22px;
+        border-radius: 17px;
+        box-shadow: 0 4px 16px rgba(0,0,0,.06);
+        border-left: 4px solid #087f3e;
+    }
+
+    .balance-card .icon {
+        font-size: 25px;
+        margin-bottom: 12px;
+    }
+
+    .balance-card h4 {
+        margin: 0;
+        color: #718078;
+        font-size: 14px;
+        font-weight: normal;
+    }
+
+    .balance-card .money {
+        margin-top: 8px;
+        font-size: 26px;
+        font-weight: bold;
+        color: #087f3e;
+    }
+
+    .section-title {
+        margin: 25px 0 13px;
+        font-size: 19px;
+    }
+
+    .action-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .action-card {
+        background: white;
+        padding: 20px;
+        border-radius: 16px;
+        text-decoration: none;
+        color: #173b28;
+        box-shadow: 0 4px 16px rgba(0,0,0,.06);
+        transition: transform .15s;
+    }
+
+    .action-card:active {
+        transform: scale(.98);
+    }
+
+    .action-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        background: #e8f7ed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        margin-bottom: 13px;
+    }
+
+    .action-card strong {
+        display: block;
+        font-size: 16px;
+    }
+
+    .action-card small {
+        display: block;
+        margin-top: 6px;
+        color: #718078;
+        line-height: 1.4;
+    }
+
+    .info-card {
+        background: white;
+        padding: 20px;
+        border-radius: 16px;
+        margin-top: 22px;
+        box-shadow: 0 4px 16px rgba(0,0,0,.06);
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #edf1ee;
+    }
+
+    .info-row:last-child {
+        border-bottom: 0;
+    }
+
+    @media (max-width: 600px) {
+        .balance-grid,
+        .action-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .dashboard-header h2 {
+            font-size: 22px;
+        }
+    }
+</style>
+
+<div class="dashboard-header">
+    <h2>Welcome back, {{ current_user.username }} 👋</h2>
+    <p>Manage your earnings and complete tasks.</p>
+</div>
+
+<h3 class="section-title">Your Balances</h3>
+
+<div class="balance-grid">
+
+    <div class="balance-card">
+        <div class="icon">💰</div>
+        <h4>Task Balance</h4>
+        <div class="money">
+            ₦{{ "%.2f"|format(current_user.task_balance) }}
+        </div>
+    </div>
+
+    <div class="balance-card">
+        <div class="icon">👥</div>
+        <h4>Referral Balance</h4>
+        <div class="money">
+            ₦{{ "%.2f"|format(current_user.referral_balance) }}
+        </div>
+    </div>
+
+</div>
+
+<h3 class="section-title">Quick Actions</h3>
+
+<div class="action-grid">
+
+    <a class="action-card" href="/tasks">
+        <div class="action-icon">📋</div>
+        <strong>Tasks</strong>
+        <small>View and complete available tasks.</small>
+    </a>
+
+    <a class="action-card" href="/withdraw">
+        <div class="action-icon">💸</div>
+        <strong>Withdraw</strong>
+        <small>Request your available earnings.</small>
+    </a>
+
+    <a class="action-card" href="/airtime">
+        <div class="action-icon">📱</div>
+        <strong>Airtime</strong>
+        <small>Purchase airtime from your balance.</small>
+    </a>
+
+    <a class="action-card" href="/referrals">
+        <div class="action-icon">🎁</div>
+        <strong>Referrals</strong>
+        <small>Refer friends and earn ₦25.</small>
+    </a>
+
+</div>
+
+<div class="info-card">
+
+    <h3 style="margin-top:0;">Withdrawal Limits</h3>
+
+    <div class="info-row">
+        <span>Task withdrawal</span>
+        <strong>₦500 minimum</strong>
+    </div>
+
+    <div class="info-row">
+        <span>Referral withdrawal</span>
+        <strong>₦300 minimum</strong>
+    </div>
+
+    <div class="info-row">
+        <span>Airtime purchase</span>
+        <strong>₦50 minimum</strong>
+    </div>
+
+</div>
+
+{% endblock %}

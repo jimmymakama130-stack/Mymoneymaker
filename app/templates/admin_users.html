@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Users{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>👥 Users</h2>
+
+    {% for user in users %}
+
+    <div style="padding:16px 0;border-bottom:1px solid #eee;">
+
+        <strong>{{ user.username }}</strong><br>
+        {{ user.email }}<br>
+
+        {% if user.is_banned %}
+
+            <span style="color:#b00020;font-weight:bold;">
+                Banned
+            </span>
+
+            <div style="margin-top:10px;">
+                <a class="btn"
+                   href="{{ url_for('admin.unban_user', user_id=user.id) }}">
+                    Unban
+                </a>
+            </div>
+
+        {% else %}
+
+            <span style="color:#087f3e;font-weight:bold;">
+                Active
+            </span>
+
+            {% if not user.is_admin %}
+            <div style="margin-top:10px;">
+                <a class="btn"
+                   href="{{ url_for('admin.ban_user', user_id=user.id) }}">
+                    Ban
+                </a>
+            </div>
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+        <p>No users.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
